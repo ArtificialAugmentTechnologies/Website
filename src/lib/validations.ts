@@ -19,7 +19,7 @@ export const applicationSchema = z.object({
     errorMap: () => ({ message: "Please select an option" }),
   }),
   address: z.string().trim().min(10, "Please enter your full address").max(400),
-  course_slug: z.string().min(1, "Select a course"),
+  internship_area: z.string().min(1, "Select an internship area"),
   qualification: z.string().trim().min(2, "Enter your highest qualification").max(150),
   previous_institution: z.string().trim().max(150).optional().or(z.literal("")),
   message: z.string().trim().max(1000).optional().or(z.literal("")),

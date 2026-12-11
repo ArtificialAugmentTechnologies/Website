@@ -8,7 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { faqs } from "@/data/content";
+import { faqs } from "@/data/company";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
@@ -19,12 +19,12 @@ export const Route = createFileRoute("/faq")({
       {
         name: "description",
         content:
-          "Answers on eligibility, online classes, placement assistance, fee instalments, scholarships and certification at A² Technologies.",
+          "Answers about client projects and internships at A² Technologies.",
       },
       { property: "og:title", content: "FAQ — A² Technologies" },
       {
         property: "og:description",
-        content: "Eligibility, class modes, placement support, fees and certification questions answered.",
+        content: "Questions about client projects and internships answered.",
       },
     ],
     scripts: [
@@ -51,7 +51,7 @@ function FaqPage() {
       <PageHeader
         eyebrow="Support"
         title="Frequently asked questions"
-        description="The questions the admissions desk answers most often. If yours isn't here, write to us and we'll reply within a working day."
+        description="Common questions about our projects and internships. If yours isn't here, write to us."
       />
 
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
@@ -71,10 +71,10 @@ function FaqPage() {
         <div className="mt-12 rounded-2xl border border-accent/30 bg-accent-soft p-8 text-center">
           <h2 className="font-display text-lg font-bold text-primary">Still have a question?</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-accent-foreground">
-            The admissions team can walk you through eligibility, timings and fees for any track.
+            Ask us about a project or an internship.
           </p>
           <Button asChild className="mt-6">
-            <Link to="/contact">Contact admissions</Link>
+            <Link to="/contact">Contact us</Link>
           </Button>
         </div>
       </section>

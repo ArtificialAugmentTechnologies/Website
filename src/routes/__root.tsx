@@ -18,8 +18,7 @@ function NotFoundComponent() {
         <p className="eyebrow">Error 404</p>
         <h1 className="mt-3 font-display text-4xl font-bold text-foreground">Page not found</h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved. Try the course catalogue or get in touch with the
-          admissions office.
+          The page you're looking for doesn't exist or has been moved. Head back home or get in touch with us.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
@@ -29,10 +28,10 @@ function NotFoundComponent() {
             Go home
           </Link>
           <Link
-            to="/courses"
+            to="/contact"
             className="inline-flex items-center justify-center rounded-md border border-input px-5 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
           >
-            Browse courses
+            Contact us
           </Link>
         </div>
       </div>
@@ -79,11 +78,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "A² Technologies — Data Analytics, Python, AI&ML Training Institute" },
+      { title: "A² Technologies — Client Projects & Internships" },
       {
         name: "description",
         content:
-          "A² Technologies is a specialist training institute for data analytics, Python and AI/ML, with lab-first learning and placement support.",
+          "A² Technologies develops data, AI and automation projects for clients and offers internships on real project work.",
       },
       { name: "author", content: "A² Technologies" },
       { property: "og:site_name", content: "A² Technologies" },

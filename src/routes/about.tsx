@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Compass, HeartHandshake, ShieldCheck } from "lucide-react";
+import { ArrowRight, Compass, HeartHandshake, Layers, ShieldCheck } from "lucide-react";
 
 import { AnimatedBrandIcon } from "@/components/AnimatedBrandIcon";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -8,16 +8,16 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "Artificial Augment — Learn from Industry. Build for the Future." },
+      { title: "About A² Technologies — Client Projects & Internships" },
       {
         name: "description",
         content:
-          "Artificial Augment is a next-generation technology training institute focused on practical, industry-ready skills through experienced faculty and hands-on learning.",
+          "A² Technologies develops data, AI and automation projects for clients and runs internships on real project work.",
       },
       { property: "og:title", content: "Artificial Augment" },
       {
         property: "og:description",
-        content: "Learn from industry. Build for the future. Practical technology training for career-ready skills.",
+        content: "We develop projects for clients and run internships on real work.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -27,53 +27,32 @@ export const Route = createFileRoute("/about")({
 });
 
 const loop = [
-  {
-    step: "01 · Learn",
-    title: "AI for students",
-    body: "Courses that start from zero and end with working models.",
-  },
-  {
-    step: "02 · Practise",
-    title: "Workshops",
-    body: "One-day, hands-on sessions that build real, usable skills.",
-  },
-  {
-    step: "03 · Build",
-    title: "Projects & internships",
-    body: "Final-year projects and internships on real problems.",
-  },
-  {
-    step: "04 · Deliver",
-    title: "Career-ready skills",
-    body: "Practical, industry-ready capability for every learner.",
-  },
+  { step: "01 · Understand", title: "The client's problem", body: "We start with what the client needs and why." },
+  { step: "02 · Design", title: "The right solution", body: "We plan the data, tools and workflow the project calls for." },
+  { step: "03 · Build", title: "Team and interns", body: "Our team develops the project, with interns contributing to real work." },
+  { step: "04 · Deliver", title: "Working software", body: "We hand over a solution the client can use." },
 ];
 
 const values = [
-  { icon: ShieldCheck, title: "Honest assessment", body: "Grades reflect work, never attendance. Feedback is specific and it is written down." },
-  { icon: BookOpen, title: "Depth over coverage", body: "We would rather teach six things properly than list sixty on a brochure." },
-  { icon: HeartHandshake, title: "Learner first", body: "Small cohorts, named mentors and a support desk that answers within a working day." },
-  { icon: Compass, title: "Industry alignment", body: "Curricula are reviewed with working industry professionals who hire for these roles." },
+  { icon: ShieldCheck, title: "Honest communication", body: "We are clear about what we can build and how it is going." },
+  { icon: Layers, title: "Depth over coverage", body: "We would rather build one thing properly than promise ten." },
+  { icon: HeartHandshake, title: "Real responsibility", body: "Interns work on real tasks, with our team alongside them." },
+  { icon: Compass, title: "Client first", body: "Every project starts from the problem the client needs solved." },
 ];
 
 function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Learn from Industry. Build for the Future."
+        eyebrow="Client projects. Real internships."
         title="Artificial Augment"
         description={
           <>
             <p>
-              Artificial Augment is a next-generation technology training institute focused on building
-              practical, industry-ready skills. We help learners prepare for the evolving demands of the
-              technology industry.
+              We are a technology company that develops data, AI and automation projects for our clients.
             </p>
             <p>
-              Our strength lies in a practitioner-led learning model shaped by experienced faculty and
-              working technology professionals. We combine industry expertise with structured, hands-on
-              learning, live cloud labs and guided portfolio projects to help learners build durable
-              technical foundations and communicate their capability with confidence.
+              We also run internships, giving interns the chance to work with our team on real projects.
             </p>
           </>
         }
@@ -88,14 +67,13 @@ function AboutPage() {
               We don&apos;t replace people with AI. We <span className="text-primary">augment</span> them.
             </h2>
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-              A² Technologies teaches data analytics, Python and AI/ML to students and working
-              professionals, runs hands-on workshops, guides final-year projects and internships, and
-              builds practical skills that industry actually hires for.
+              We develop client projects in data analytics, Python, AI/ML and Power Platform, and bring
+              interns into that work so they gain real experience.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild>
-                <Link to="/admissions">
-                  Join a programme <ArrowRight aria-hidden className="ml-1 size-4" />
+                <Link to="/internships">
+                  Apply for an internship <ArrowRight aria-hidden className="ml-1 size-4" />
                 </Link>
               </Button>
               <Button asChild variant="outline">
@@ -114,7 +92,7 @@ function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">The A² loop</h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            What we teach feeds what we build, and what we build feeds what we teach.
+            How a project moves from a client's problem to a working solution.
           </p>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {loop.map((item) => (
@@ -165,11 +143,11 @@ function AboutPage() {
       <section className="bg-secondary py-14 lg:py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <h2 className="font-display text-2xl font-bold text-secondary-foreground sm:text-3xl">
-            Bring practical AI skills to your career.
+            Work with us on your next project.
           </h2>
           <div className="flex flex-wrap gap-3">
             <Button asChild>
-              <Link to="/admissions">Apply for admission</Link>
+              <Link to="/internships">Apply for an internship</Link>
             </Button>
             <Button asChild variant="outline" className="border-secondary-foreground/40 bg-transparent text-secondary-foreground hover:bg-secondary-foreground/10 hover:text-secondary-foreground">
               <Link to="/contact">Talk to us</Link>

@@ -1,6 +1,6 @@
-import type { Faculty } from "@/data/people";
+import type { TeamMember } from "@/data/team";
 
-export function FacultyCard({ member }: { member: Faculty }) {
+export function TeamCard({ member }: { member: TeamMember }) {
   return (
     <article className="card-lift flex h-full flex-col rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
       <div className="flex items-start gap-4">
@@ -20,7 +20,7 @@ export function FacultyCard({ member }: { member: Faculty }) {
 
       <dl className="mt-4 space-y-1.5 text-xs text-muted-foreground">
         <div className="flex gap-2">
-          <dt className="font-semibold text-foreground">Qualification</dt>
+          <dt className="font-semibold text-foreground">Credentials</dt>
           <dd>{member.qualification}</dd>
         </div>
         <div className="flex gap-2">
@@ -30,7 +30,7 @@ export function FacultyCard({ member }: { member: Faculty }) {
       </dl>
 
       <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
-        {member.subjects.map((s) => (
+        {member.skills.map((s) => (
           <li
             key={s}
             className="rounded-md bg-accent-soft px-2 py-1 text-[0.7rem] font-medium text-accent-foreground"

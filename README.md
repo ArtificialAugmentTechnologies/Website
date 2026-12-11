@@ -1,6 +1,6 @@
 # A² Technologies website
 
-Marketing site and learner accounts for A² Technologies, built with TanStack Start, React, Tailwind CSS and Neon.
+Company website (client projects and internships) and user accounts for A² Technologies, built with TanStack Start, React, Tailwind CSS and Neon.
 
 ## Run locally
 
@@ -26,7 +26,7 @@ npm run dev        # http://localhost:8080
 
 - **Database:** Neon Postgres, database `artificial_augment_technologies`. Tables: `site_users`, `applications`, `contact_messages`, plus Neon Auth's `neon_auth` schema.
 - **Login:** Neon Auth: email/password, Google, password reset by email link.
-- **Forms:** admissions and contact forms email the office (FormSubmit) and keep a copy in Neon.
+- **Forms:** internship and contact forms email the office (FormSubmit) and keep a copy in Neon.
 
 ## Environment variables (also set these in Vercel)
 

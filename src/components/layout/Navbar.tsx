@@ -4,7 +4,7 @@ import { ArrowUpRight, Menu, X, UserRound } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/BrandLogo";
-import { institute } from "@/data/institute";
+import { company } from "@/data/company";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { NavLinks } from "@/components/layout/NavLinks";
@@ -14,10 +14,8 @@ import a2LogoLoader from "@/assets/images/A2-logo-loader-v2.gif";
 const navLinks = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/courses", label: "Courses" },
-  { to: "/admissions", label: "Admissions" },
-  { to: "/faculty", label: "Faculty" },
-  { to: "/events", label: "Events" },
+  { to: "/internships", label: "Internships" },
+  { to: "/team", label: "Team" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -48,7 +46,7 @@ export function Navbar() {
       )}
     >
       <nav aria-label="Primary" className="mx-auto flex min-h-20 max-w-[90rem] items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${institute.name} — home`}>
+        <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${company.name} — home`}>
           <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-foreground shadow-[var(--shadow-card)] sm:size-10 lg:size-11 transition-transform duration-300 hover:rotate-3 hover:scale-105">
             <img
               src={a2LogoLoader}
@@ -81,7 +79,7 @@ export function Navbar() {
             </Button>
           )}
           <Button asChild variant="default" size="sm" className="hidden h-10 sm:inline-flex">
-            <Link to="/admissions">Apply now <ArrowUpRight aria-hidden /></Link>
+            <Link to="/internships">Apply now <ArrowUpRight aria-hidden /></Link>
           </Button>
           <Button
             variant="outline" size="icon"
@@ -123,7 +121,7 @@ export function Navbar() {
                 </Button>
               )}
               <Button asChild variant="gold" className="flex-1">
-                <Link to="/admissions">Apply now</Link>
+                <Link to="/internships">Apply now</Link>
               </Button>
             </li>
           </ul>

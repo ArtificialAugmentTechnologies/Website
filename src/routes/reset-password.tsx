@@ -15,7 +15,7 @@ export const Route = createFileRoute("/reset-password")({
       { title: "Reset password — A² Technologies" },
       { name: "description", content: "Securely reset your A² Technologies account password." },
       { property: "og:title", content: "Reset password — A² Technologies" },
-      { property: "og:description", content: "Set a new password for your learning account." },
+      { property: "og:description", content: "Set a new password for your account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

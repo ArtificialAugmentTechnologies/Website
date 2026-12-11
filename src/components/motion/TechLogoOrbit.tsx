@@ -80,10 +80,10 @@ function Sparks({ size, count, duration, reverse = false }: { size: number; coun
   );
 }
 
-export function CourseLogoOrbit() {
+export function TechLogoOrbit() {
   return (
     <div
-      className="course-logo-orbit tech-orbit"
+      className="tech-logo-orbit tech-orbit"
       role="img"
       aria-label="A² Technologies logo surrounded by Python, SQL, Azure, AWS, GitHub, AI & ML, Claude, Hugging Face and LangGraph"
     >
@@ -97,8 +97,8 @@ export function CourseLogoOrbit() {
 
       <div className="tech-orbit-center">
         <div className="tech-orbit-core">
-          <img src={companyLogo} width={600} height={600} alt="" className="course-orbit-gif" />
-          <img src={staticLogo} width={600} height={600} alt="" className="course-orbit-still" />
+          <img src={companyLogo} width={600} height={600} alt="" className="tech-orbit-gif" />
+          <img src={staticLogo} width={600} height={600} alt="" className="tech-orbit-still" />
         </div>
       </div>
 

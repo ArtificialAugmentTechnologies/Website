@@ -1,56 +1,44 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Quote } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-import heroImg from "@/assets/images/hero-a2-classroom.jpg";
-import campusImg from "@/assets/images/campus-a2.jpg";
+import heroImg from "@/assets/images/office-a2.jpg";
+import projectsImg from "@/assets/images/project-dashboards.jpg";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/SectionHeading";
-import { CourseCard } from "@/components/cards/CourseCard";
-import { FacultyCard } from "@/components/cards/FacultyCard";
-import { EventCard, formatDate } from "@/components/cards/EventCard";
-import { courses } from "@/data/courses";
-import { faculty, testimonials, whyChooseUs } from "@/data/people";
-import { news, upcomingEvents } from "@/data/content";
-import { stats } from "@/data/institute";
+import { TeamCard } from "@/components/cards/TeamCard";
+import { team } from "@/data/team";
+import { highlights, whyChooseUs, workAreas } from "@/data/company";
 import { Reveal } from "@/components/motion/Reveal";
 import { Tilt3D } from "@/components/motion/Tilt3D";
-import { CourseLogoOrbit } from "@/components/motion/CourseLogoOrbit";
+import { TechLogoOrbit } from "@/components/motion/TechLogoOrbit";
+
+const description =
+  "A² Technologies develops data, AI and automation projects for clients and offers internships on real project work.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "A² Technologies — Data Analytics, Python, AI&ML Training Institute" },
-      {
-        name: "description",
-        content:
-          "Career tracks in DevOps, data analytics and cloud engineering. Lab-first learning, industry mentors and 95% placement across 2025-26 cohorts.",
-      },
-      { property: "og:title", content: "A² Technologies — DevOps, Data & Cloud Training Institute" },
+      { title: "A² Technologies — Client Projects & Internships" },
+      { name: "description", content: description },
+      { property: "og:title", content: "A² Technologies — Client Projects & Internships" },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      {
-        property: "og:description",
-        content:
-          "Career tracks in DevOps, data analytics and cloud engineering with industry mentors and placement support.",
-      },
     ],
   }),
   component: HomePage,
 });
 
 function HomePage() {
-  const featuredCourses = courses.filter((c) => c.featured);
-  const featuredFaculty = faculty.filter((f) => f.featured).slice(0, 4);
-  const nextEvents = upcomingEvents().slice(0, 3);
-  const latestNews = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const featuredTeam = team.filter((m) => m.featured).slice(0, 4);
 
   return (
     <>
       {/* Hero */}
-      <section className="surface-panel dynamic-hero course-orbit-hero relative overflow-hidden">
-        <img src={heroImg} alt="Instructor teaching cloud engineering to learners at A² Technologies" width={1600} height={1200} fetchPriority="high" className="hero-backdrop" />
+      <section className="surface-panel dynamic-hero tech-orbit-hero relative overflow-hidden">
+        <img src={heroImg} alt="" width={1600} height={1008} fetchPriority="high" className="hero-backdrop" />
         <div className="hero-scrim" aria-hidden="true" />
-        <CourseLogoOrbit />
+        <TechLogoOrbit />
         <div className="relative mx-auto max-w-[90rem]">
           <div className="hero-copy relative z-10 flex flex-col justify-center px-5 py-14 sm:px-10 lg:px-16 lg:py-16 xl:px-24">
             <div className="animate-reveal flex items-center gap-4">
@@ -62,19 +50,19 @@ function HomePage() {
               <span className="font-normal">Technologies.</span>
             </h1>
             <p className="animate-reveal-late type-body-lg mt-7 max-w-xl text-surface-foreground/90">
-              Engineer your career through rigorous DevOps, data and cloud training—built around live labs,
-              expert mentors and outcomes that hold up at work.
+              We develop data, AI and automation projects for our clients, and offer internships where
+              you work on real projects with our team.
             </p>
             <div className="animate-reveal-late mt-9 flex flex-wrap gap-3">
               <Button asChild variant="gold" size="lg">
-                <Link to="/courses">Explore courses <ArrowRight aria-hidden /></Link>
+                <Link to="/contact">Start a project <ArrowRight aria-hidden /></Link>
               </Button>
               <Button asChild variant="onDark" size="lg">
-                <Link to="/admissions">Apply now</Link>
+                <Link to="/internships">Apply for an internship</Link>
               </Button>
             </div>
-            <dl className="animate-reveal-late mt-12 grid grid-cols-2 gap-6 border-t border-surface-foreground/10 pt-8 sm:grid-cols-4">
-              {stats.map((s) => (
+            <dl className="animate-reveal-late mt-12 grid grid-cols-2 gap-6 border-t border-surface-foreground/10 pt-8 sm:grid-cols-3">
+              {highlights.map((s) => (
                 <div key={s.label} className="group">
                   <dt className="sr-only">{s.label}</dt>
                   <dd>
@@ -94,38 +82,36 @@ function HomePage() {
           <Reveal variant="left">
             <Tilt3D max={10} className="rounded-lg">
               <img
-                src={campusImg}
-                alt="The A² Technologies campus building at dusk"
+                src={projectsImg}
+                alt="Illustration of business dashboards and charts"
                 loading="lazy"
-                width={1600}
-                height={1000}
+                width={1024}
+                height={640}
                 className="w-full rounded-lg border border-border object-cover shadow-[var(--shadow-lift)]"
               />
             </Tilt3D>
           </Reveal>
           <Reveal variant="right" delay={120}>
             <SectionHeading
-              eyebrow="About the institute"
-              title="A technology institute built like an engineering team"
-              description="Our programme model brings together practitioner-led instruction, live cloud environments and structured portfolio development. Learners work through real scenarios, receive direct mentor feedback and graduate with evidence of job-ready capability."
+              eyebrow="About us"
+              title="A project company that brings interns into the work"
+              description="We build technology projects for our clients. Interns join our team and gain experience by contributing to that work."
             />
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               <div className="rounded-xl border border-border bg-card p-5 shadow-[var(--shadow-card)]">
                 <h3 className="font-display text-sm font-semibold uppercase tracking-wide text-secondary">
-                  Mission
+                  For clients
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                  To make advanced technology careers reachable through rigorous, practical and honestly
-                  assessed training.
+                  Tell us the problem and we develop a solution that fits how your team works.
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-card p-5 shadow-[var(--shadow-card)]">
                 <h3 className="font-display text-sm font-semibold uppercase tracking-wide text-secondary">
-                  Vision
+                  For interns
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                  To be the institute Indian engineering teams trust first when they hire for platform, data
-                  and cloud roles.
+                  Work with experienced professionals on real projects and build your portfolio.
                 </p>
               </div>
             </div>
@@ -138,28 +124,35 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Popular courses */}
+      {/* What we do */}
       <section className="bg-muted/50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Popular programmes"
-            title="Career tracks currently enrolling"
-            description="Every track runs in small cohorts with graded labs, a capstone project and a mentor panel review."
+            eyebrow="What we do"
+            title="Projects we develop for clients"
+            description="Our internships are open in the same four areas."
             action={
               <Button asChild variant="outline">
-                <Link to="/courses">
-                  All courses <ArrowRight aria-hidden className="size-4" />
+                <Link to="/internships">
+                  View internships <ArrowRight aria-hidden className="size-4" />
                 </Link>
               </Button>
             }
           />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredCourses.map((c, i) => (
-              <Reveal key={c.slug} variant="flip" delay={i * 90}>
-                <CourseCard course={c} />
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {workAreas.map((area, i) => (
+              <Reveal
+                as="li"
+                key={area.slug}
+                variant="flip"
+                delay={i * 90}
+                className="card-lift rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]"
+              >
+                <h3 className="font-display text-base font-semibold">{area.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{area.body}</p>
               </Reveal>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -167,8 +160,7 @@ function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Why A² Technologies"
-          title="What makes the training hold up at work"
-          description="Six commitments we hold every cohort to, reviewed with our advisory board twice a year."
+          title="Built around real work"
         />
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {whyChooseUs.map((f, i) => (
@@ -187,153 +179,47 @@ function HomePage() {
         </ul>
       </section>
 
-      {/* Faculty */}
+      {/* Team */}
       <section className="bg-muted/50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Faculty"
-            title="Taught by practitioners"
-            description="Our core faculty have collectively spent more than sixty years running production systems."
+            eyebrow="Our team"
+            title="The people behind the projects"
+            description="Professionals across data, AI, analytics, Power Platform and Copilot development."
             action={
               <Button asChild variant="outline">
-                <Link to="/faculty">
-                  Meet the faculty <ArrowRight aria-hidden className="size-4" />
+                <Link to="/team">
+                  Meet the team <ArrowRight aria-hidden className="size-4" />
                 </Link>
               </Button>
             }
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredFaculty.map((m, i) => (
+            {featuredTeam.map((m, i) => (
               <Reveal key={m.slug} variant="zoom" delay={i * 90}>
-                <FacultyCard member={m} />
+                <TeamCard member={m} />
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Events */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Campus life"
-          title="Upcoming events"
-          description="Open labs, career clinics and summits — most are free to attend for prospective learners."
-          action={
-            <Button asChild variant="outline">
-              <Link to="/events">
-                All events <ArrowRight aria-hidden className="size-4" />
-              </Link>
-            </Button>
-          }
-        />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {nextEvents.map((e, i) => (
-            <Reveal key={e.slug} variant="up" delay={i * 110}>
-              <EventCard event={e} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="surface-panel py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="eyebrow text-accent">Graduate stories</p>
-          <h2 className="mt-3 max-w-2xl text-2xl font-bold sm:text-3xl md:text-[2.1rem]">
-            Where our learners are now
-          </h2>
-          <span className="rule-accent mt-5" aria-hidden />
-          <ul className="mt-12 grid gap-6 md:grid-cols-3">
-            {testimonials.map((t, i) => (
-              <Reveal
-                as="li"
-                key={t.name}
-                variant="flip"
-                delay={i * 110}
-                className="card-lift flex flex-col rounded-xl border border-surface-foreground/15 bg-surface-foreground/5 p-6"
-              >
-                <Quote aria-hidden className="size-7 text-accent" />
-                <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-surface-foreground/85">
-                  {t.quote}
-                </blockquote>
-                <footer className="mt-5 border-t border-surface-foreground/15 pt-4">
-                  <p className="font-display text-sm font-semibold">{t.name}</p>
-                  <p className="text-xs text-surface-foreground/65">{t.role}</p>
-                  <p className="mt-1 text-xs text-accent">{t.course}</p>
-                </footer>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* News */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Announcements"
-          title="Latest news from campus"
-          action={
-            <Button asChild variant="outline">
-              <Link to="/news">
-                All news <ArrowRight aria-hidden className="size-4" />
-              </Link>
-            </Button>
-          }
-        />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {latestNews.map((n, i) => (
-            <Reveal
-              as="article"
-              key={n.slug}
-              delay={i * 100}
-              className="card-lift group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-card)]"
-            >
-              <div className="aspect-[16/9] overflow-hidden bg-muted">
-                <img
-                  src={n.image}
-                  alt=""
-                  loading="lazy"
-                  width={1024}
-                  height={576}
-                  className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-secondary">{n.category}</p>
-                <h3 className="mt-2 font-display text-base font-semibold leading-snug">
-                  <Link to="/news/$slug" params={{ slug: n.slug }} className="after:absolute after:inset-0">
-                    {n.title}
-                  </Link>
-                </h3>
-                <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                  {n.excerpt}
-                </p>
-                <p className="mt-4 text-xs text-muted-foreground">
-                  <time dateTime={n.date}>{formatDate(n.date)}</time> · {n.author}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-8 pt-20 sm:px-6 lg:px-8">
         <Reveal variant="zoom">
           <Tilt3D max={5} className="rounded-2xl border border-accent/30 bg-accent-soft px-6 py-14 text-center sm:px-12">
           <h2 className="mx-auto max-w-2xl text-2xl font-bold text-primary sm:text-3xl md:text-[2.2rem]">
-            Start your learning journey today
+            Let&apos;s build something together
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-accent-foreground md:text-base">
-            Autumn cohorts begin in September and seats are capped at 30 learners per batch. Apply now or
-            talk to the admissions team about the right track for you.
+            Have a project in mind, or want to intern with us? Get in touch.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
-              <Link to="/admissions">Apply for admission</Link>
+              <Link to="/contact">Start a project</Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="border-accent-foreground/40 bg-transparent text-accent-foreground hover:bg-primary/10 hover:text-accent-foreground">
-              <Link to="/contact">Talk to admissions</Link>
+              <Link to="/internships">Apply for an internship</Link>
             </Button>
           </div>
           </Tilt3D>
