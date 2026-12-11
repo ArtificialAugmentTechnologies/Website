@@ -62,7 +62,7 @@ function EducationIcons({ palette, paused }: { palette: ScenePalette; paused: bo
         <IconStroke color={palette.light} width={0.03} points={[[-0.23,0.2,0],[0,-0.04,0],[0.23,0.2,0]]} />
         {[[-0.9,0.75,-1.1,0.9],[0,1.2,0,1.45],[0.9,0.75,1.1,0.9]].map(([x,y,x2,y2], i) => <IconStroke key={i} color={palette.accent} width={0.035} points={[[x ?? 0,y ?? 0,0],[x2 ?? 0,y2 ?? 0,0]]} />)}
       </group>
-      {/* Technical learning / coding symbol. */}
+      {/* Technology / coding symbol. */}
       <group ref={code} position={[0.7, -1.5, 0.25]} rotation-z={0.06}>
         <IconStroke color={palette.accent} width={0.065} points={[[-0.55,0.35,0],[-0.95,0,0],[-0.55,-0.35,0]]} />
         <IconStroke color={palette.accent} width={0.065} points={[[0.55,0.35,0],[0.95,0,0],[0.55,-0.35,0]]} />

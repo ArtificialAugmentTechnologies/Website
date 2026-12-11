@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { saveContactMessage } from "@/lib/forms";
-import { institute } from "@/data/institute";
+import { company } from "@/data/company";
 import { contactSchema, type ContactInput } from "@/lib/validations";
 import { sendFormSubmission } from "@/lib/form-submit";
 
@@ -19,14 +19,14 @@ export const Route = createFileRoute("/contact")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Contact A² Technologies — Admissions & Enquiries" },
+      { title: "Contact A² Technologies — Projects & Internships" },
       {
         name: "description",
         content:
-          "Get in touch with the A² Technologies admissions team in Bengaluru. Phone, email, campus address and an online enquiry form.",
+          "Contact A² Technologies in Bengaluru about a client project or an internship.",
       },
       { property: "og:title", content: "Contact A² Technologies" },
-      { property: "og:description", content: "Phone, email, campus address and online enquiry form." },
+      { property: "og:description", content: "Phone, email, office address and online enquiry form." },
     ],
   }),
   component: ContactPage,
@@ -47,7 +47,7 @@ function ContactPage() {
     if (values.website) return; // honeypot tripped
     if (isSubmitting) return; // guard against duplicate submissions
 
-    /* 1. Email the enquiry to the admissions inbox (FormSubmit). */
+    /* 1. Email the enquiry to the office inbox (FormSubmit). */
     try {
       await sendFormSubmission(`New website enquiry — ${values.subject}`, {
         Name: values.name,
@@ -76,31 +76,31 @@ function ContactPage() {
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Talk to the admissions office"
-        description="Questions about eligibility, fees, batch timings or corporate training? Reach us by phone, email or the form below."
+        title="Talk to us"
+        description="Have a project in mind, or a question about internships? Reach us by phone, email or the form below."
       />
 
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:px-8">
         <div className="space-y-4">
-          <ContactItem icon={MapPin} title="Campus">
-            {institute.address.line1}
+          <ContactItem icon={MapPin} title="Office">
+            {company.address.line1}
             <br />
-            {institute.address.line2}
+            {company.address.line2}
             <br />
-            {institute.address.country}
+            {company.address.country}
           </ContactItem>
           <ContactItem icon={Phone} title="Phone">
-            <a href={`tel:${institute.phone.replace(/\s/g, "")}`} className="hover:text-foreground">
-              {institute.phone}
+            <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="hover:text-foreground">
+              {company.phone}
             </a>
           </ContactItem>
           <ContactItem icon={Mail} title="Email">
-            <a href={`mailto:${institute.email}`} className="hover:text-foreground">
-              {institute.email}
+            <a href={`mailto:${company.email}`} className="hover:text-foreground">
+              {company.email}
             </a>
           </ContactItem>
           <ContactItem icon={Clock} title="Office hours">
-            {institute.hours}
+            {company.hours}
           </ContactItem>
         </div>
 
@@ -116,7 +116,7 @@ function ContactPage() {
               role="status"
               className="mt-5 rounded-lg border border-accent/40 bg-accent-soft px-4 py-3 text-sm text-accent-foreground"
             >
-              Thanks — your message is with the admissions team. We usually reply within one working day.
+              Thanks — your message is with our team. We usually reply within one working day.
             </p>
           )}
 

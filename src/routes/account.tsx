@@ -14,7 +14,7 @@ export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
       { title: "Your account — A² Technologies" },
-      { name: "description", content: "Your personal A² Technologies learning account." },
+      { name: "description", content: "Your personal A² Technologies account." },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -107,7 +107,7 @@ function AccountPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Your account" title={`Welcome, ${displayName}`} description="Manage your A² Technologies learning account." />
+      <PageHeader eyebrow="Your account" title={`Welcome, ${displayName}`} description="Manage your A² Technologies account." />
       <section className="mx-auto grid max-w-5xl gap-6 px-4 py-12 sm:px-6 md:grid-cols-[18rem_1fr] lg:px-8">
         <aside className="rounded-lg border border-border bg-card p-6 text-center shadow-[var(--shadow-lift)]">
           {avatar ? (

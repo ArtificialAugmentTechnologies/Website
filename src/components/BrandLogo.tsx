@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { institute } from "@/data/institute";
+import { company } from "@/data/company";
 
 interface BrandLogoProps {
   className?: string;
@@ -10,7 +10,7 @@ interface BrandLogoProps {
  * at about half size — "Technologies" in weight 400, slight negative letter-spacing.
  */
 export function BrandLogo({ className }: BrandLogoProps) {
-  const parts = institute.name.split("²");
+  const parts = company.name.split("²");
   const prefix = parts[0];
   const suffix = parts[1]?.trimStart() ?? "";
 

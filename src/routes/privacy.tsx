@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PageHeader } from "@/components/layout/PageHeader";
-import { institute } from "@/data/institute";
+import { company } from "@/data/company";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/privacy")({
       {
         name: "description",
         content:
-          "How A² Technologies collects, uses, stores and protects personal information submitted through admissions and enquiry forms.",
+          "How A² Technologies collects, uses, stores and protects personal information submitted through internship and enquiry forms.",
       },
       { property: "og:title", content: "Privacy Policy — A² Technologies" },
       { property: "og:description", content: "How we handle applicant and enquiry data." },
@@ -25,19 +25,19 @@ export const Route = createFileRoute("/privacy")({
 const sections = [
   {
     heading: "Information we collect",
-    body: "When you submit an admission application or an enquiry we collect the details you provide: name, email address, phone number, date of birth, gender, postal address, educational qualification, previous institution and any message you write. We do not collect payment details through this website.",
+    body: "When you submit an internship application or an enquiry we collect the details you provide: name, email address, phone number, date of birth, gender, postal address, internship area, qualification, college or university and any message you write. We do not collect payment details through this website.",
   },
   {
     heading: "How we use it",
-    body: "Application data is used only to assess eligibility, contact you about admission and maintain academic records if you enrol. Enquiry data is used to answer your question. We do not sell personal information, and we do not share it with third parties except service providers who host our systems under contract.",
+    body: "Application data is used only to review your internship application, contact you about it and manage your internship if you join. Enquiry data is used to answer your question. We do not sell personal information, and we do not share it with third parties except service providers who host our systems under contract.",
   },
   {
     heading: "Storage and security",
-    body: "Submissions are stored in an access-controlled managed database. Application and enquiry records are not readable by other website visitors under any circumstances; access is restricted to authorised admissions staff through authenticated administrative tools.",
+    body: "Submissions are stored in an access-controlled managed database. Application and enquiry records are not readable by other website visitors under any circumstances; access is restricted to authorised staff through authenticated administrative tools.",
   },
   {
     heading: "Retention",
-    body: "Unsuccessful or withdrawn applications are retained for 24 months and then deleted. Enrolled learner records are retained for the period required by our accreditation and audit obligations.",
+    body: "Unsuccessful or withdrawn applications are retained for 24 months and then deleted. Records of interns who join us are kept for as long as the law requires.",
   },
   {
     heading: "Your rights",
@@ -55,7 +55,7 @@ function PrivacyPage() {
       <PageHeader
         eyebrow="Legal"
         title="Privacy policy"
-        description="Last updated 1 August 2026. This policy explains what we collect through this website and what we do with it."
+        description="Last updated 11 December 2026. This policy explains what we collect through this website and what we do with it."
       />
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <div className="space-y-10">
@@ -68,12 +68,12 @@ function PrivacyPage() {
           <div>
             <h2 className="font-display text-lg font-bold">Contact the data officer</h2>
             <address className="mt-3 text-sm not-italic leading-relaxed text-muted-foreground">
-              {institute.name}
+              {company.name}
               <br />
-              {institute.address.line1}, {institute.address.line2}
+              {company.address.line1}, {company.address.line2}
               <br />
-              <a href={`mailto:${institute.email}`} className="underline hover:text-foreground">
-                {institute.email}
+              <a href={`mailto:${company.email}`} className="underline hover:text-foreground">
+                {company.email}
               </a>
             </address>
           </div>

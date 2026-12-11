@@ -11,10 +11,10 @@ export const Route = createFileRoute("/terms")({
       {
         name: "description",
         content:
-          "Terms and conditions covering admissions, fees, refunds, code of conduct and intellectual property at A² Technologies.",
+          "Terms and conditions covering internships, client projects, confidentiality and conduct at A² Technologies.",
       },
       { property: "og:title", content: "Terms & Conditions — A² Technologies" },
-      { property: "og:description", content: "Admissions, fees, refunds, conduct and course materials." },
+      { property: "og:description", content: "Internships, client projects, confidentiality and conduct." },
       { name: "robots", content: "noindex, follow" },
     ],
   }),
@@ -23,36 +23,28 @@ export const Route = createFileRoute("/terms")({
 
 const sections = [
   {
-    heading: "Admission",
-    body: "Submitting an application does not guarantee a seat. Admission is confirmed only after an eligibility review, a counselling call and payment of the first fee instalment. The academy may decline an application without stating a reason.",
+    heading: "Internship applications",
+    body: "Submitting an application does not guarantee an internship. We review each application and confirm any offer in writing.",
   },
   {
-    heading: "Fees and instalments",
-    body: "Published fees are per programme and exclusive of external certification exam charges. Instalment schedules are agreed in writing at the time of enrolment. Access to labs and materials may be suspended if an instalment is more than fifteen days overdue.",
+    heading: "Internship terms",
+    body: "The duration, responsibilities and other terms of an internship are set out in the written offer. An internship is not a guarantee of employment.",
   },
   {
-    heading: "Refunds",
-    body: "A full refund less an administrative charge is available up to seven days before a cohort begins. After the cohort begins, refunds are pro-rated against the modules delivered for the first three weeks only. No refund is available after that point.",
+    heading: "Client projects",
+    body: "The scope, timelines, fees and ownership of project work are agreed in writing with each client before work begins.",
   },
   {
-    heading: "Attendance and assessment",
-    body: "Certificates require at least 80% attendance and a pass in every graded lab and the capstone. Assessment outcomes are final once the review window of five working days has closed.",
+    heading: "Confidentiality",
+    body: "Interns may work with client information. They must keep it confidential and use it only for the work assigned to them.",
   },
   {
     heading: "Code of conduct",
-    body: "Learners are expected to treat peers, faculty and staff with respect, to submit their own work, and to use lab infrastructure only for coursework. Plagiarism or misuse of shared infrastructure may result in removal from a programme without refund.",
+    body: "Interns are expected to treat colleagues and clients with respect, submit their own work and use company systems only for assigned work.",
   },
   {
-    heading: "Course materials",
-    body: "Slides, lab guides, datasets and recordings remain the intellectual property of the academy. They are licensed to enrolled learners for personal study and may not be redistributed, resold or used for commercial training.",
-  },
-  {
-    heading: "Placement support",
-    body: "Placement assistance includes preparation, portfolio review and introductions to partner companies. It is not a guarantee of employment, and no compensation outcome is promised.",
-  },
-  {
-    heading: "Changes to programmes",
-    body: "Curricula, faculty allocation and schedules may change to reflect industry practice or operational need. Material changes are communicated to affected cohorts in advance.",
+    heading: "Website content",
+    body: "The content of this website belongs to A² Technologies and may not be copied or redistributed without permission.",
   },
 ];
 
@@ -62,7 +54,7 @@ function TermsPage() {
       <PageHeader
         eyebrow="Legal"
         title="Terms and conditions"
-        description="Last updated 1 August 2026. These terms apply to everyone who applies to or enrols in an A² Technologies programme."
+        description="Last updated 11 December 2026. These terms apply to internship applicants, interns, clients and visitors to this website."
       />
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <ol className="space-y-10">

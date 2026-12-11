@@ -616,7 +616,7 @@
   }
 }
 
-/* Full-bleed classroom and sculptural learning structure. */
+/* Full-bleed photo and sculptural structure. */
 .dynamic-hero { isolation: isolate; }
 .hero-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 .hero-scrim { position: absolute; inset: 0; background: color-mix(in oklab, var(--surface) 87%, transparent); }
@@ -662,15 +662,15 @@ html[data-motion="paused"] .card-lift:hover, html[data-motion="paused"] .card-3d
 .auth-symbol:nth-child(3) { animation-delay: -4s; }
 .auth-dialog > button { color: var(--surface-foreground); opacity: 1; }
 .page-arrival { animation: page-arrival 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.page-education-symbols { position: absolute; right: 10%; top: 20%; width: 210px; height: 180px; opacity: 0.22; pointer-events: none; perspective: 700px; }
-.page-education-symbols svg { position: absolute; width: 64px; height: 64px; color: var(--accent); animation: education-float 8s ease-in-out infinite; }
-.page-education-symbols svg:first-child { left: 5px; top: 0; color: var(--primary); width: 92px; height: 92px; }
-.page-education-symbols svg:nth-child(2) { right: 0; top: 50px; animation-delay: -3s; }
-.page-education-symbols svg:nth-child(3) { left: 35px; bottom: 0; animation-delay: -5s; }
+.page-tech-symbols { position: absolute; right: 10%; top: 20%; width: 210px; height: 180px; opacity: 0.22; pointer-events: none; perspective: 700px; }
+.page-tech-symbols svg { position: absolute; width: 64px; height: 64px; color: var(--accent); animation: education-float 8s ease-in-out infinite; }
+.page-tech-symbols svg:first-child { left: 5px; top: 0; color: var(--primary); width: 92px; height: 92px; }
+.page-tech-symbols svg:nth-child(2) { right: 0; top: 50px; animation-delay: -3s; }
+.page-tech-symbols svg:nth-child(3) { left: 35px; bottom: 0; animation-delay: -5s; }
 @keyframes education-float { 0%, 100% { transform: translateY(0) rotateY(-12deg) rotateZ(-5deg); } 50% { transform: translateY(-9px) rotateY(12deg) rotateZ(5deg); } }
 @keyframes page-arrival { from { opacity: 0.5; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media (max-width: 1023px) { .page-education-symbols { right: -35px; opacity: 0.1; } }
-@media (prefers-reduced-motion: reduce) { .auth-symbol, .page-education-symbols svg, .page-arrival { animation: none; } }
+@media (max-width: 1023px) { .page-tech-symbols { right: -35px; opacity: 0.1; } }
+@media (prefers-reduced-motion: reduce) { .auth-symbol, .page-tech-symbols svg, .page-arrival { animation: none; } }
 
 /* The supplied A² mark: a white frame runs into the orange upward arrow. */
 .animated-brand-icon { display: block; aspect-ratio: 1; overflow: visible; }
@@ -703,8 +703,8 @@ html[data-motion="paused"] .card-lift:hover, html[data-motion="paused"] .card-3d
   .navigation-links.is-ready .nav-hover-pill, .navigation-links.is-ready .nav-active-bar { transition: opacity 150ms ease; }
   .navigation-link:active { transform: none; }
 }
-.course-orbit-hero .hero-copy { width: 52%; min-height: min(700px, calc(100svh - 7rem)); }
-.course-logo-orbit { position: absolute; z-index: 3; width: min(44%, 580px); aspect-ratio: 1; right: 3%; top: 50%; transform: translateY(-50%); }
+.tech-orbit-hero .hero-copy { width: 52%; min-height: min(700px, calc(100svh - 7rem)); }
+.tech-logo-orbit { position: absolute; z-index: 3; width: min(44%, 580px); aspect-ratio: 1; right: 3%; top: 50%; transform: translateY(-50%); }
 /* Homepage tech orbit: logo core with two counter-turning rings of technology badges. */
 .tech-orbit { container-type: inline-size; --orbit-spark: #ff5f2e; }
 .tech-orbit-track { position: absolute; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--surface-foreground) 15%, transparent); pointer-events: none; }
@@ -744,7 +744,7 @@ html[data-motion="paused"] .card-lift:hover, html[data-motion="paused"] .card-3d
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13), inset 0 -1.2cqw 2.4cqw rgb(0 0 0 / 0.35);
 }
 .tech-orbit-core img { display: block; width: 22cqw; height: 22cqw; object-fit: contain; }
-.tech-orbit-core .course-orbit-still { display: none; }
+.tech-orbit-core .tech-orbit-still { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .tech-orbit-cw { animation: tech-orbit-spin var(--orbit-dur, 60s) linear infinite; }
   .tech-orbit-ccw { animation: tech-orbit-spin var(--orbit-dur, 60s) linear infinite reverse; }
@@ -759,15 +759,15 @@ html[data-motion="paused"] .card-lift:hover, html[data-motion="paused"] .card-3d
   0%, 100% { box-shadow: 0 0 3cqw 0.4cqw color-mix(in oklab, var(--orbit-spark) 28%, transparent), 0 2.4cqw 6cqw -1cqw rgb(0 0 0 / 0.65); }
   50% { box-shadow: 0 0 5cqw 1.2cqw color-mix(in oklab, var(--orbit-spark) 16%, transparent), 0 2.4cqw 6cqw -1cqw rgb(0 0 0 / 0.65); }
 }
-html[data-motion="paused"] .tech-orbit-core .course-orbit-gif { display: none; }
-html[data-motion="paused"] .tech-orbit-core .course-orbit-still { display: block; }
+html[data-motion="paused"] .tech-orbit-core .tech-orbit-gif { display: none; }
+html[data-motion="paused"] .tech-orbit-core .tech-orbit-still { display: block; }
 @media (max-width: 767px) {
-  .course-orbit-hero .hero-copy { width: 100%; min-height: 0; }
-  .course-logo-orbit { position: relative; width: min(430px, 90%); top: auto; right: auto; transform: none; margin: 32px auto 40px; order: 2; }
+  .tech-orbit-hero .hero-copy { width: 100%; min-height: 0; }
+  .tech-logo-orbit { position: relative; width: min(430px, 90%); top: auto; right: auto; transform: none; margin: 32px auto 40px; order: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tech-orbit-core .course-orbit-gif { display: none; }
-  .tech-orbit-core .course-orbit-still { display: block; }
+  .tech-orbit-core .tech-orbit-gif { display: none; }
+  .tech-orbit-core .tech-orbit-still { display: block; }
 }
 .brand-icon-letter { fill: var(--logo-line); }
 .brand-icon-track, .brand-icon-trace { fill: none; stroke: var(--logo-line); stroke-width: 33; }
