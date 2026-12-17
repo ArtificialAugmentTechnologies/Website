@@ -6,10 +6,9 @@ import appCss from "../styles.css?url";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/sonner";
-import { AuthProvider } from "@/components/auth/AuthProvider";
-import { LoginDialog } from "@/components/auth/LoginDialog";
 import { MotionEffects } from "@/components/motion/MotionEffects";
 import { OpeningLogoIntro } from "@/components/motion/OpeningLogoIntro";
+import { company } from "@/data/company";
 
 function NotFoundComponent() {
   return (
@@ -111,12 +110,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem("a2-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 function RootShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const pageUrl = company.siteUrl + (pathname === "/" ? "/" : pathname.replace(/\/$/, ""));
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Apply a saved light/dark choice before paint; otherwise the system setting decides. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
+        <link rel="canonical" href={pageUrl} />
+        <meta property="og:url" content={pageUrl} />
       </head>
       <body>
         {children}
@@ -132,7 +135,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
       <OpeningLogoIntro>
       <a
         href="#main"
@@ -150,9 +152,7 @@ function RootComponent() {
       </div>
       <Toaster richColors position="top-center" />
       <MotionEffects />
-      <LoginDialog />
       </OpeningLogoIntro>
-      </AuthProvider>
     </QueryClientProvider>
   );
 }

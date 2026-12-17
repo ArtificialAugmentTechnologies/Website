@@ -7,16 +7,16 @@ import { team } from "@/data/team";
 export const Route = createFileRoute("/team")({
   head: () => ({
     meta: [
-      { title: "Our Team | A² Technologies" },
+      { title: "A² Technologies — Our Team" },
       {
         name: "description",
         content:
-          "Meet the A² Technologies team working across data, AI, analytics, Power Platform and Copilot development.",
+          "Meet the A² Technologies team: leadership, mentors and interns delivering AI and software projects for clients.",
       },
       { property: "og:title", content: "The A² Technologies team" },
       {
         property: "og:description",
-        content: "Meet our team across data, AI, Power Platform, analytics and Copilot development.",
+        content: "Leadership, mentors and interns delivering AI and software projects.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -26,33 +26,20 @@ export const Route = createFileRoute("/team")({
 });
 
 function TeamPage() {
-  const byDepartment = team.flatMap((member) =>
-    member.departments.map((dept) => ({ ...member, dept }))
-  );
-  const departments = Array.from(new Set(byDepartment.map((m) => m.dept)));
-
   return (
     <>
       <PageHeader
         eyebrow="Our team"
         title="The people behind the projects"
-        description="Meet our five industry professionals across data, AI, analytics, Power Platform and Copilot development."
+        description="Meet the leadership, mentors and interns who deliver our client projects."
       />
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        {departments.map((dept) => (
-          <section key={dept} className="mb-16 last:mb-0">
-            <h2 className="font-display text-xl font-bold">{dept}</h2>
-            <span className="rule-accent mt-4" aria-hidden />
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {byDepartment
-                .filter((m) => m.dept === dept)
-                .map((m) => (
-                  <TeamCard key={`${m.slug}-${dept}`} member={m} />
-                ))}
-            </div>
-          </section>
-        ))}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {team.map((m) => (
+            <TeamCard key={m.slug} member={m} />
+          ))}
+        </div>
       </div>
     </>
   );

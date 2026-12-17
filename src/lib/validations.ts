@@ -27,7 +27,15 @@ export const applicationSchema = z.object({
 
 export type ApplicationInput = z.infer<typeof applicationSchema>;
 
+export const enquiryTypes = [
+  { value: "business", label: "Business looking for AI or automation" },
+  { value: "internship", label: "College student looking for an internship" },
+] as const;
+
 export const contactSchema = z.object({
+  enquiry_type: z.enum(["business", "internship"], {
+    errorMap: () => ({ message: "Please choose who you are" }),
+  }),
   name: z.string().trim().min(2, "Please enter your name").max(100),
   email: z.string().trim().email("Enter a valid email address").max(255),
   phone: z.string().trim().regex(phoneRegex, "Enter a valid phone number").optional().or(z.literal("")),

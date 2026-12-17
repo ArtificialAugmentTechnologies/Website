@@ -7,7 +7,7 @@ export const Route = createFileRoute("/terms")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Terms & Conditions | A² Technologies" },
+      { title: "A² Technologies — Terms & Conditions" },
       {
         name: "description",
         content:

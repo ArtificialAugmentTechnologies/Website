@@ -3,46 +3,48 @@ import { Mail, MapPin, Phone } from "lucide-react";
 
 import a2LogoLoader from "@/assets/images/A2-logo-loader-v2.gif";
 import { BrandLogo } from "@/components/BrandLogo";
-import { company, workAreas } from "@/data/company";
+import { company } from "@/data/company";
+import { partners, products } from "@/data/offerings";
 
-const quickLinks = [
+const companyLinks = [
   { to: "/about", label: "About us" },
+  { to: "/services", label: "Services" },
+  { to: "/solutions", label: "Solutions" },
+  { to: "/collaborations", label: "Collaborations" },
   { to: "/internships", label: "Internships" },
   { to: "/team", label: "Team" },
+  { to: "/careers", label: "Careers & contact" },
   { to: "/faq", label: "FAQ" },
-  { to: "/contact", label: "Contact" },
 ] as const;
 
+const headingClass = "text-base font-semibold tracking-normal text-surface-foreground";
+
+/** Site footer: company summary, link columns, contact details and a copyright bar. */
 export function Footer() {
   return (
-    <footer className="surface-panel mt-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
-        <div>
+    <footer className="site-footer mt-24">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-8 gap-y-10 px-4 py-14 text-sm sm:px-6 lg:grid-cols-[1.35fr_0.9fr_0.9fr_1.7fr] lg:gap-x-12 lg:px-8">
+        <div className="col-span-2 lg:col-span-1">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg sm:size-10">
-              <img
-                src={a2LogoLoader}
-                alt=""
-                aria-hidden="true"
-                width={600}
-                height={600}
-                loading="lazy"
-                className="size-full object-cover"
-              />
-            </span>
-            <BrandLogo className="text-base" />
+            <img
+              src={a2LogoLoader}
+              alt=""
+              width={600}
+              height={600}
+              loading="lazy"
+              className="size-10 shrink-0 rounded-lg object-cover"
+            />
+            <BrandLogo className="text-base text-surface-foreground" />
           </div>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-surface-foreground/70">
-            {company.description}
-          </p>
-          <ul className="mt-5 flex flex-wrap gap-3">
+          <p className="mt-4 max-w-sm leading-relaxed">{company.description}</p>
+          <ul className="mt-5 flex gap-5">
             {company.social.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="rounded-md border border-surface-foreground/20 px-3 py-1.5 text-xs font-medium text-surface-foreground/80 transition-colors hover:border-accent hover:text-accent"
+                  className="footer-link font-medium"
                 >
                   {s.label}
                 </a>
@@ -51,15 +53,12 @@ export function Footer() {
           </ul>
         </div>
 
-        <nav aria-label="Quick links">
-          <h2 className="font-display text-sm font-semibold tracking-wide text-accent">Quick links</h2>
+        <nav aria-label="Footer">
+          <h2 className={headingClass}>Company</h2>
           <ul className="mt-4 space-y-2.5">
-            {quickLinks.map((l) => (
+            {companyLinks.map((l) => (
               <li key={l.to}>
-                <Link
-                  to={l.to}
-                  className="text-sm text-surface-foreground/75 transition-colors hover:text-accent"
-                >
+                <Link to={l.to} className="footer-link">
                   {l.label}
                 </Link>
               </li>
@@ -68,54 +67,74 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="font-display text-sm font-semibold tracking-wide text-accent">What we do</h2>
+          <h2 className={headingClass}>Products</h2>
           <ul className="mt-4 space-y-2.5">
-            {workAreas.map((area) => (
-              <li key={area.slug} className="text-sm text-surface-foreground/75">
-                {area.name}
+            {products.map((p) => (
+              <li key={p.slug}>
+                <Link to="/products/$slug" params={{ slug: p.slug }} className="footer-link">
+                  {p.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h2 className={`mt-8 ${headingClass}`}>Partners</h2>
+          <ul className="mt-4 space-y-2.5">
+            {partners.map((p) => (
+              <li key={p.slug}>
+                <Link to="/partners/$slug" params={{ slug: p.slug }} className="footer-link">
+                  {p.name}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
 
-        <div>
-          <h2 className="font-display text-sm font-semibold tracking-wide text-accent">Contact</h2>
-          <address className="mt-4 space-y-3 text-sm not-italic text-surface-foreground/75">
+        <div className="col-span-2 lg:col-span-1">
+          <h2 className={headingClass}>Contact</h2>
+          <address className="mt-4 space-y-4 not-italic leading-relaxed">
+            {company.offices.map((o) => (
+              <p key={o.label} className="flex gap-2.5">
+                <MapPin aria-hidden className="mt-1 size-4 shrink-0" />
+                <span>
+                  <span className="font-medium text-surface-foreground">{o.label}</span>
+                  {o.lines.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </span>
+              </p>
+            ))}
             <p className="flex gap-2.5">
-              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
+              <Phone aria-hidden className="mt-1 size-4 shrink-0" />
               <span>
-                {company.address.line1}
-                <br />
-                {company.address.line2}
+                <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="footer-link">
+                  {company.phone}
+                </a>
+                <span className="block">{company.hours}</span>
               </span>
             </p>
             <p className="flex gap-2.5">
-              <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-              <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="hover:text-accent">
-                {company.phone}
-              </a>
-            </p>
-            <p className="flex gap-2.5">
-              <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-              <a href={`mailto:${company.email}`} className="hover:text-accent">
+              <Mail aria-hidden className="mt-1 size-4 shrink-0" />
+              <a href={`mailto:${company.email}`} className="footer-link min-w-0 wrap-anywhere">
                 {company.email}
               </a>
             </p>
-            <p className="text-surface-foreground/60">{company.hours}</p>
           </address>
         </div>
       </div>
 
-      <div className="border-t border-surface-foreground/15">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-surface-foreground/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="border-t border-(--nav-line)">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </p>
-          <div className="flex gap-5">
-            <Link to="/privacy" className="hover:text-accent">
+          {/* Keeps the links clear of the floating motion button until the margins are wide enough. */}
+          <div className="flex gap-6 sm:pr-14 min-[1400px]:pr-0">
+            <Link to="/privacy" className="footer-link">
               Privacy policy
             </Link>
-            <Link to="/terms" className="hover:text-accent">
+            <Link to="/terms" className="footer-link">
               Terms &amp; conditions
             </Link>
           </div>

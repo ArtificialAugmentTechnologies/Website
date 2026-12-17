@@ -15,7 +15,7 @@ export const Route = createFileRoute("/faq")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Frequently Asked Questions | A² Technologies" },
+      { title: "A² Technologies — FAQ" },
       {
         name: "description",
         content:
