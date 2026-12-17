@@ -1,6 +1,6 @@
 # A² Technologies website
 
-Company website (client projects and internships) and user accounts for A² Technologies, built with TanStack Start, React, Tailwind CSS and Neon.
+Company website (client projects and internships) for A² Technologies, built with TanStack Start, React, Tailwind CSS and Neon.
 
 ## Run locally
 
@@ -24,8 +24,7 @@ npm run dev        # http://localhost:8080
 
 ## Backend (Neon)
 
-- **Database:** Neon Postgres, database `artificial_augment_technologies`. Tables: `site_users`, `applications`, `contact_messages`, plus Neon Auth's `neon_auth` schema.
-- **Login:** Neon Auth: email/password, Google, password reset by email link.
+- **Database:** Neon Postgres, database `artificial_augment_technologies`. Tables used by the site: `applications`, `contact_messages`. `site_users` and the `neon_auth` schema remain from the removed login and are unused.
 - **Forms:** internship and contact forms email the office (FormSubmit) and keep a copy in Neon.
 
 ## Environment variables (also set these in Vercel)
@@ -34,6 +33,3 @@ npm run dev        # http://localhost:8080
 | --- | --- |
 | `DATABASE_URL` | Pooled connection for the app |
 | `DATABASE_URL_UNPOOLED` | Direct connection for migrations (local only) |
-| `NEON_AUTH_BASE_URL` | Neon Auth URL (server) |
-| `NEON_AUTH_JWKS_URL` | Verifies login tokens on the server |
-| `VITE_NEON_AUTH_URL` | Neon Auth URL for the browser (same value as `NEON_AUTH_BASE_URL`) |

@@ -27,7 +27,7 @@ export const Route = createFileRoute("/internships")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Internships at A² Technologies" },
+      { title: "A² Technologies — Internships" },
       {
         name: "description",
         content:

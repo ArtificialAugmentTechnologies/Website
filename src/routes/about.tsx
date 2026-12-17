@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About A² Technologies — Client Projects & Internships" },
+      { title: "A² Technologies — About Us" },
       {
         name: "description",
         content:

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/privacy")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Privacy Policy | A² Technologies" },
+      { title: "A² Technologies — Privacy Policy" },
       {
         name: "description",
         content:
@@ -45,7 +45,7 @@ const sections = [
   },
   {
     heading: "Cookies",
-    body: "This website uses only the strictly necessary storage required to deliver pages and remember a signed-in session. We do not run advertising trackers.",
+    body: "This website uses only the strictly necessary storage required to deliver pages and remember your light or dark theme choice. We do not run advertising trackers.",
   },
 ];
 
@@ -55,7 +55,7 @@ function PrivacyPage() {
       <PageHeader
         eyebrow="Legal"
         title="Privacy policy"
-        description="Last updated 11 December 2026. This policy explains what we collect through this website and what we do with it."
+        description="Last updated 17 December 2026. This policy explains what we collect through this website and what we do with it."
       />
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <div className="space-y-10">
@@ -70,7 +70,7 @@ function PrivacyPage() {
             <address className="mt-3 text-sm not-italic leading-relaxed text-muted-foreground">
               {company.name}
               <br />
-              {company.address.line1}, {company.address.line2}
+              {company.offices[0].lines.join(" ")}
               <br />
               <a href={`mailto:${company.email}`} className="underline hover:text-foreground">
                 {company.email}

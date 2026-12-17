@@ -20,8 +20,10 @@ export const saveContactMessage = createServerFn({ method: "POST" })
   .validator((input: unknown) => contactSchema.parse(input))
   .handler(async ({ data }) => {
     const { getSql } = await import("@/lib/neon.server");
+    // The table has no enquiry-type column, so the type is kept as a subject prefix.
+    const subject = `[${data.enquiry_type === "internship" ? "Internship" : "Business"}] ${data.subject}`;
     await getSql()`
       INSERT INTO contact_messages (name, email, phone, subject, message)
-      VALUES (${data.name}, ${data.email}, ${data.phone || null}, ${data.subject}, ${data.message})`;
+      VALUES (${data.name}, ${data.email}, ${data.phone || null}, ${subject}, ${data.message})`;
     return { ok: true };
   });

@@ -1,22 +1,37 @@
 export const company = {
   name: "A² Technologies",
   shortName: "A² Technologies",
+  /** The live site's address, used for canonical links, link previews and the sitemap. */
+  siteUrl: "https://artificialaugmenttechnologies.com",
   tagline: "Augmenting Intelligence. Amplifying Impact.",
   description:
     "A² Technologies develops data, AI and automation projects for clients, and runs internships where interns work alongside our team.",
-  email: "contact@a2technologies.in",
-  phone: "+91 80 4711 2200",
-  address: {
-    line1: "A² Technologies, 4th Block",
-    line2: "Koramangala, Bengaluru 560034",
-    country: "India",
-  },
+  email: "admin@artificialaugmenttechnologies.com",
+  phone: "+91 93443 52823",
+  offices: [
+    {
+      label: "Head office, Bengaluru",
+      lines: [
+        "No. 6, 5th Main, 8th Block, Mallapareddy Layout,",
+        "Koramangala 8th Block, Bengaluru 560095",
+      ],
+    },
+    {
+      label: "Branch office, Salem",
+      lines: [
+        "No. 45, 1st Floor, Kalaimagal Street,",
+        "near City Express Parcel Service,",
+        "Swarnapuri, Salem 636016",
+      ],
+    },
+  ],
   hours: "Mon – Sat · 9:00 AM to 7:00 PM IST",
   social: [
-    { label: "LinkedIn", href: "https://www.linkedin.com" },
-    { label: "YouTube", href: "https://www.youtube.com" },
-    { label: "X", href: "https://x.com" },
-    { label: "Instagram", href: "https://www.instagram.com" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/artificialaugmenttech/posts/?feedView=all",
+    },
+    { label: "Instagram", href: "https://www.instagram.com/artificialaugmenttech" },
   ],
 } as const;
 
@@ -44,10 +59,12 @@ export const workAreas = [
   },
 ];
 
-export const highlights = [
-  { value: "Client", label: "Project delivery" },
-  { value: "Real", label: "Internship work" },
-  { value: String(workAreas.length), label: "Areas of work" },
+/** Key figures shown in the band under the homepage hero animation. */
+export const keyFigures = [
+  { value: "30+", label: "people — engineers, mentors and interns" },
+  { value: "6", label: "business verticals" },
+  { value: "3", label: "live client builds this quarter" },
+  { value: "2", label: "offices — Bengaluru and Salem" },
 ];
 
 export const whyChooseUs = [

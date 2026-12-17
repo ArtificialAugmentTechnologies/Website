@@ -8,7 +8,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
           aria-hidden
           className="flex size-14 shrink-0 items-center justify-center rounded-full border border-border bg-accent-soft font-display text-lg font-semibold text-accent-foreground"
         >
-          {member.name.charAt(0).toUpperCase()}
+          {initials(member.name)}
         </span>
         <div>
           <h3 className="font-display text-base font-semibold leading-tight">{member.name}</h3>
@@ -18,16 +18,22 @@ export function TeamCard({ member }: { member: TeamMember }) {
 
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
 
-      <dl className="mt-4 space-y-1.5 text-xs text-muted-foreground">
-        <div className="flex gap-2">
-          <dt className="font-semibold text-foreground">Credentials</dt>
-          <dd>{member.qualification}</dd>
-        </div>
-        <div className="flex gap-2">
-          <dt className="font-semibold text-foreground">Experience</dt>
-          <dd>{member.experience}</dd>
-        </div>
-      </dl>
+      {member.qualification || member.experience ? (
+        <dl className="mt-4 space-y-1.5 text-xs text-muted-foreground">
+          {member.qualification ? (
+            <div className="flex gap-2">
+              <dt className="font-semibold text-foreground">Background</dt>
+              <dd>{member.qualification}</dd>
+            </div>
+          ) : null}
+          {member.experience ? (
+            <div className="flex gap-2">
+              <dt className="font-semibold text-foreground">Experience</dt>
+              <dd>{member.experience}</dd>
+            </div>
+          ) : null}
+        </dl>
+      ) : null}
 
       <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
         {member.skills.map((s) => (
@@ -41,4 +47,11 @@ export function TeamCard({ member }: { member: TeamMember }) {
       </ul>
     </article>
   );
+}
+
+function initials(name: string) {
+  const parts = name.split(/\s+/).filter(Boolean);
+  const first = parts[0]?.charAt(0) ?? "";
+  const last = parts.length > 1 ? (parts[parts.length - 1]?.charAt(0) ?? "") : "";
+  return (first + last).toUpperCase();
 }
