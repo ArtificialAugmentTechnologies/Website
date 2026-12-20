@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 
-import { ApplicationsPanel, CompanyPanel, PartnersPanel, menuPaths, type MenuKey } from "@/components/layout/NavMenus";
+import { CompanyPanel, PartnersPanel, ProductsPanel, SolutionsPanel, menuPaths, type MenuKey } from "@/components/layout/NavMenus";
 import { cn } from "@/lib/utils";
 import { returnToHomeTop } from "@/lib/home-link";
 
@@ -17,7 +17,8 @@ const isActive = (pathname: string, item: NavItem) =>
   "menu" in item ? menuPaths[item.menu].some((p) => matches(pathname, p)) : matches(pathname, item.to);
 
 const panels: Record<MenuKey, (props: { onNavigate: () => void }) => React.ReactNode> = {
-  applications: ApplicationsPanel,
+  solutions: SolutionsPanel,
+  products: ProductsPanel,
   partners: PartnersPanel,
   company: CompanyPanel,
 };

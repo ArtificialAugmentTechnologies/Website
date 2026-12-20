@@ -633,7 +633,6 @@
 }
 
 .reading-progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background: var(--primary); transform: scaleX(var(--reading-progress, 0)); transform-origin: left; z-index: 70; pointer-events: none; }
-.motion-toggle { position: fixed; right: 18px; bottom: 18px; z-index: 55; backdrop-filter: blur(12px); box-shadow: var(--shadow-card); }
 .page-depth { position: relative; overflow: hidden; isolation: isolate; }
 .page-depth::after { content: ""; position: absolute; width: 320px; height: 320px; right: 8%; top: -110px; border: 1px solid color-mix(in oklab, var(--accent) 25%, transparent); box-shadow: 28px 28px 0 -1px var(--surface), 28px 28px 0 0 color-mix(in oklab, var(--primary) 30%, transparent), 56px 56px 0 -1px var(--surface), 56px 56px 0 0 color-mix(in oklab, var(--accent) 20%, transparent); transform: perspective(900px) rotateX(38deg) rotateZ(35deg); animation: depth-drift 14s ease-in-out infinite alternate; z-index: -1; pointer-events: none; }
 @keyframes depth-drift { to { transform: perspective(900px) rotateX(48deg) rotateZ(48deg) translateY(16px); } }
