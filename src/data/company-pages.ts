@@ -62,3 +62,22 @@ export const openRoles = [
   { title: "Corporate AI trainers", mode: "Part-time" },
   { title: "Marketing and finance interns", mode: "Salem / Bengaluru" },
 ];
+
+/** Latest MoU, featured on the Collaborations page. */
+export const featuredMou = {
+  title: "MoU signed with the Department of MCA, K.S. Rangasamy College of Technology",
+  partner: "Department of MCA, K.S. Rangasamy College of Technology, Tiruchengode",
+  date: "2026-12-18",
+  dateLabel: "18 December 2026",
+  venue: "KSRCT campus",
+  signatories: [
+    { name: "Priyanga Nagaraj", role: "Head of Operations, A² Technologies" },
+    { name: "Dr. R. Gopalakrishnan", role: "Principal, K.S. Rangasamy College of Technology" },
+  ],
+  benefits: [
+    { title: "Value-added courses", body: "40-hour industry tracks for students" },
+    { title: "Faculty development", body: "Hands-on FDPs on GenAI and Power Platform" },
+    { title: "AI workshops", body: "Agentic AI, GenAI and data analytics on campus" },
+  ],
+  postUrl: "https://lnkd.in/p/gFK8vJvH",
+};

@@ -129,8 +129,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </p>
-          {/* Keeps the links clear of the floating motion button until the margins are wide enough. */}
-          <div className="flex gap-6 sm:pr-14 min-[1400px]:pr-0">
+          <div className="flex gap-6">
             <Link to="/privacy" className="footer-link">
               Privacy policy
             </Link>

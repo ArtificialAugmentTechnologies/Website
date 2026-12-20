@@ -7,14 +7,14 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { company } from "@/data/company";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { NavLinks, type NavItem } from "@/components/layout/NavLinks";
-import { MobileMenuSections } from "@/components/layout/NavMenus";
+import { MobileMenuSection } from "@/components/layout/NavMenus";
 import { cn } from "@/lib/utils";
 import { returnToHomeTop } from "@/lib/home-link";
 import a2LogoLoader from "@/assets/images/A2-logo-loader-v2.gif";
 
 const navLinks: readonly NavItem[] = [
-  { to: "/", label: "Home" },
-  { menu: "applications", label: "Applications" },
+  { menu: "solutions", label: "Solutions" },
+  { menu: "products", label: "Products & Platforms" },
   { menu: "partners", label: "Partners" },
   { menu: "company", label: "Company" },
   { to: "/careers", label: "Career" },
@@ -102,9 +102,7 @@ export function Navbar() {
           <ul className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
             {navLinks.map((link) =>
               "menu" in link ? (
-                link.menu === "applications" ? (
-                  <MobileMenuSections key="menus" />
-                ) : null
+                <MobileMenuSection key={link.menu} menu={link.menu} label={link.label} />
               ) : (
                 <li key={link.to}>
                   <Link

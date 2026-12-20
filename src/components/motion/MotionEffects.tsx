@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { Pause, Play } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
+/**
+ * Site-wide motion helpers. Animations pause automatically when the visitor's device asks for
+ * reduced motion; there is no on-page control.
+ */
 export function MotionEffects() {
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -46,12 +48,5 @@ export function MotionEffects() {
     updateScroll();
     return () => { reset(); cancelAnimationFrame(frame); document.removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", reset); window.removeEventListener("scroll", updateScroll); };
   }, [paused]);
-  return (
-    <>
-      <div className="reading-progress" aria-hidden="true" />
-      <Button variant="outline" size="icon" className="motion-toggle" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Resume animations" : "Pause animations"} title={paused ? "Resume animations" : "Pause animations"}>
-        {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
-      </Button>
-    </>
-  );
+  return <div className="reading-progress" aria-hidden="true" />;
 }
