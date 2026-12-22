@@ -8,6 +8,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import annapooranaMouPoster from "@/assets/images/collaborations/annapoorana-mou-2026.jpg";
+import ksrctMouPoster from "@/assets/images/collaborations/ksrct-mou-2026.jpg";
+
 /** Content for the Services, Collaborations and Careers pages (from the A² website prototype). */
 
 export const services: { icon: LucideIcon; name: string; body: string }[] = [
@@ -63,21 +66,78 @@ export const openRoles = [
   { title: "Marketing and finance interns", mode: "Salem / Bengaluru" },
 ];
 
-/** Latest MoU, featured on the Collaborations page. */
-export const featuredMou = {
-  title: "MoU signed with the Department of MCA, K.S. Rangasamy College of Technology",
-  partner: "Department of MCA, K.S. Rangasamy College of Technology, Tiruchengode",
-  date: "2026-12-18",
-  dateLabel: "18 December 2026",
-  venue: "KSRCT campus",
-  signatories: [
-    { name: "Priyanga Nagaraj", role: "Head of Operations, A² Technologies" },
-    { name: "Dr. R. Gopalakrishnan", role: "Principal, K.S. Rangasamy College of Technology" },
-  ],
-  benefits: [
-    { title: "Value-added courses", body: "40-hour industry tracks for students" },
-    { title: "Faculty development", body: "Hands-on FDPs on GenAI and Power Platform" },
-    { title: "AI workshops", body: "Agentic AI, GenAI and data analytics on campus" },
-  ],
-  postUrl: "https://lnkd.in/p/gFK8vJvH",
-};
+export interface MouAnnouncement {
+  partner: string;
+  title: string;
+  summary: string;
+  date: string;
+  dateLabel: string;
+  place: string;
+  signatories: { name: string; role: string }[];
+  benefits: { title: string; body: string }[];
+  postUrl: string;
+  poster?: { src: string; alt: string; width: number; height: number };
+}
+
+/** MoU announcements on the Collaborations page, newest first. Wording follows each LinkedIn post. */
+export const mouAnnouncements: MouAnnouncement[] = [
+  {
+    partner: "Annapoorana Engineering College",
+    title: "MoU signed with Annapoorana Engineering College, Salem",
+    summary:
+      "A² Technologies and Annapoorana Engineering College (Autonomous), Salem, have signed an MoU to bring real industry experience to students and close the gap between campus and the AI workplace.",
+    date: "2026-12-21",
+    dateLabel: "21 December 2026",
+    place: "Annapoorana campus, Salem",
+    signatories: [
+      { name: "Priyanga Nagaraj", role: "Head of Business Operations, A² Technologies" },
+      { name: "Dr. A. Anbuchezian", role: "Principal, Annapoorana Engineering College" },
+    ],
+    benefits: [
+      {
+        title: "Internships and hiring",
+        body: "Interns work on live client AI projects with A²",
+      },
+      {
+        title: "Industry AI training",
+        body: "Corporate-style learning led by practising engineers",
+      },
+      {
+        title: "Bootcamps and awareness",
+        body: "AI bootcamps, workshops and awareness programs on campus",
+      },
+    ],
+    postUrl: "https://lnkd.in/p/gjFJY3NM",
+    poster: {
+      src: annapooranaMouPoster,
+      alt: "Poster: A² Technologies and Annapoorana Engineering College teams holding the signed MoU",
+      width: 1280,
+      height: 1600,
+    },
+  },
+  {
+    partner: "K.S. Rangasamy College of Technology",
+    title: "MoU signed with the Department of MCA, K.S. Rangasamy College of Technology",
+    summary:
+      "A² Technologies has signed an MoU with the Department of MCA, K.S. Rangasamy College of Technology, Tiruchengode, to bring industry training, faculty development and AI workshops to the campus.",
+    date: "2026-12-18",
+    dateLabel: "18 December 2026",
+    place: "KSRCT campus",
+    signatories: [
+      { name: "Priyanga Nagaraj", role: "Head of Operations, A² Technologies" },
+      { name: "Dr. R. Gopalakrishnan", role: "Principal, K.S. Rangasamy College of Technology" },
+    ],
+    benefits: [
+      { title: "Value-added courses", body: "40-hour industry tracks for students" },
+      { title: "Faculty development", body: "Hands-on FDPs on GenAI and Power Platform" },
+      { title: "AI workshops", body: "Agentic AI, GenAI and data analytics on campus" },
+    ],
+    postUrl: "https://lnkd.in/p/gFK8vJvH",
+    poster: {
+      src: ksrctMouPoster,
+      alt: "Poster: A² Technologies and K.S. Rangasamy College of Technology exchanging the signed MoU",
+      width: 1024,
+      height: 1280,
+    },
+  },
+];
